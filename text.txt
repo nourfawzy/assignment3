@@ -1,0 +1,46 @@
+1.node event loop
+it is used to make the node js perform multplie tasks or functions without blocking any one of them
+ if one of them in settimeout or API request  and will take time 
+ perfome the fastest function that have no time like console.log('hello")
+ even first function is settimeout or API request perform console.log first then the function take more time
+
+ 2.What is Libuv and What Role Does It Play in Node.js?
+ it is used to handle asynchronous operations without blocking any one of them through single thread
+ like api request/DNS operations and timers
+
+ 3.How Does Node.js Handle Asynchronous Operations Under the Hood? 
+Node.js use the event loop and Libuv to handle the asynchronous operations in one thread without any blocker
+It executes synchronous code first, then executes callbacks when asynchronous operations are ready.
+ for example
+
+setTimeout(() => {
+  console.log("Timer finished");
+}, 5000);
+
+ setTimeout(() => {
+  console.log("Timer finished2");
+}, 3000);
+
+ console.log("hello")
+
+java script read all and perfom the function will end first
+ the output
+ "hello"
+ Timer finished2"
+ Timer finished"
+
+ 4.What is the Difference Between the Call Stack, Event Queue, and Event Loop in Node.js? (0.5 Grade)
+
+ Call Stack: executes synchronous code
+ Event Queue: holds the timer that are ready to execute
+ Event Loop: checks if the  call stack is empty first then moves to event queue to start to execute the functions
+
+ 5.What is the Node.js Thread Pool and How to Set the Thread Pool Size? 
+  thread pool is group of threads 
+  it is priovided  by Libuv to handle time consuming in asynchronous operations without blocking the main thread
+  it is for default 4 threads and we can change by UV_THREADPOOL_SIZE=8
+
+How Does Node.js Handle Blocking and Non-Blocking Code Execution? (0.5 Grade)
+
+node js execute blocking code first in main thread
+ for non-blocking operations, node.js use Libuv and event loop to executes asynchronous operation without block any one of them when it is finished
